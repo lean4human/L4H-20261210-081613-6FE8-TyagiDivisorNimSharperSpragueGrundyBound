@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-081613-6FE8-TyagiDivisorNimSharperSpragueGrundyBound",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $P$ be any nonempty Divisor Nim position, and let $h_{\\min}(P)$ be its smallest heap size. Prove that its Sprague–Grundy value $g(P)$ satisfies\n$$g(P)\\le 2h_{\\min}(P).$$",
+          "title": "Tyagi’s sharper Sprague–Grundy bound for Divisor Nim",
+          "value": "The conjectured bound removes the logarithmic term from Corollary 2.5. It bounds the Sprague–Grundy value by twice the smallest heap size, independently of the number and sizes of the other heaps."
+        },
+        "zh": {
+          "statement": "设 $P$ 是任意非空的除数尼姆博弈局面，$h_{\\min}(P)$ 是其中最小堆的石子数。证明其 Sprague–Grundy 值 $g(P)$ 满足\n$$g(P)\\le 2h_{\\min}(P).$$",
+          "title": "Tyagi 的除数尼姆博弈 Sprague–Grundy 值改进上界猜想",
+          "value": "该猜想去掉了推论 2.5 上界中的对数项。所得上界只取决于最小堆的大小，与其余堆的数量和大小无关。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Satyam Tyagi"
+        ],
+        "locator": "§5, “Conclusions and open questions,” printed p. 23 (PDF p. 23), first conjecture row, “Sharper SG bound.”",
+        "path": "README.md",
+        "prior_credit": "Satyam Tyagi proposed this inequality and proved the bound with an additional floor-logarithmic term in Corollary 2.5. The TrureTuring project proved the conjectured bound for every nonempty position in the cited Lean declaration.",
+        "revision": "b4fa28ce054b67a473e355961fdaa52f4419afa7",
+        "sha256": "669b4fc29d1f2f5e29a775329efc35ea9c501dbe34fc1f658b5eac3cec0bfd07"
+      },
+      "state": "preparing",
+      "target_digest": "7b5ee125607d6db33f625890e2c65b992d2973b2c3d30745d79e021665e4a011"
+    }
+  }
 }
