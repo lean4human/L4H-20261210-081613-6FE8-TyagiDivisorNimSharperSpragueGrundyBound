@@ -24,6 +24,30 @@
           "value": "该猜想去掉了推论 2.5 上界中的对数项。所得上界只取决于最小堆的大小，与其余堆的数量和大小无关。"
         }
       },
+      "review": {
+        "boundary_cases": "The empty board has value zero and can be a follower. All in-range removals are legal on a singleton, full removal erases one occurrence, and equal minima give the same numerical witness.",
+        "correspondence": {
+          "conclusion": "The frozen Lean conclusion is TyagiDivisorNim.grundy P ≤ 2 * m, exactly the weak inequality for the minimum size.",
+          "correspondence": "The immutable manuscript agrees with the paper and the verified bilingual publication text. The Lean witness exists for each board in the source domain and all witnesses have the same size.",
+          "definitions": "Section 1, equations (1) and (2), specifies one selected occurrence, the legal removal range and divisibility on all unchanged heaps, omission of zero heaps, and the mex recursion with empty value zero.",
+          "hypotheses": "The board consists of finitely many positive heap sizes and is nonempty. The target’s witness m belongs to the board and is no larger than any heap.",
+          "reviewer": "site-review-2ti898zNf_HM5Wr0lAhPCqLQsdok0DzpTzlnNjzWawY",
+          "scope": "The target covers section 5’s first conjecture. The separate eventual-period conjecture in section 3, equation (21), and section 5’s second row concerns varying one heap. Tyagi proposed both, and the pinned TrureTuring theorem settles the sharper bound.",
+          "source_statement": "Tyagi’s section 5, printed page 23, first conjecture row, asks for g(P) at most twice the smallest heap size for every nonempty Divisor Nim position."
+        },
+        "dependencies": "The frozen target imports Mathlib and defines the game, finite mex and sum-decreasing recursion locally. The fixed TrureTuring theorem is the separate solution citation.",
+        "domains": "Heap sizes, removals and Sprague–Grundy values are naturals. Positivity applies to all present heaps, and multiset multiplicities model repeated heap sizes.",
+        "evidence": {
+          "audit_sha256": "c35fcd1b5e58dcd9ce00d907d9dff1130dbe3f6b897ccce8ab63619b28ed20d4",
+          "owner_pull_request": 1,
+          "proposal_sha256": "1c503489755579aabc416b70b3840b1f1d47412b81b3d30673d125e6097b72f6"
+        },
+        "nonvacuity": "Every nonempty finite multiset of positive naturals has a smallest member, and each such board has a legal removal of one stone.",
+        "preparer": "site-publication-b4fa28ce054b67a473e355961fdaa52f4419afa7",
+        "reviewer": "site-review-2ti898zNf_HM5Wr0lAhPCqLQsdok0DzpTzlnNjzWawY",
+        "source_sha256": "669b4fc29d1f2f5e29a775329efc35ea9c501dbe34fc1f658b5eac3cec0bfd07",
+        "target_digest": "7b5ee125607d6db33f625890e2c65b992d2973b2c3d30745d79e021665e4a011"
+      },
       "source": {
         "authors": [
           "Satyam Tyagi"
@@ -34,7 +58,7 @@
         "revision": "b4fa28ce054b67a473e355961fdaa52f4419afa7",
         "sha256": "669b4fc29d1f2f5e29a775329efc35ea9c501dbe34fc1f658b5eac3cec0bfd07"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "7b5ee125607d6db33f625890e2c65b992d2973b2c3d30745d79e021665e4a011"
     }
   }
