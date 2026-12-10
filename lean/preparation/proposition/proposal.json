@@ -1,0 +1,123 @@
+{
+  "clauses": [
+    {
+      "excerpt": "A position is a finite multiset of positive integer heap sizes.",
+      "id": "positive-heap-multiset",
+      "lean_fragment": "abbrev TyagiDivisorNim.Position := Multiset ℕ\n\ndef TyagiDivisorNim.Positive (P : TyagiDivisorNim.Position) : Prop :=\n  ∀ h ∈ P, 0 < h",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A move chooses one occurrence of a heap of size $h$ and removes $d$ stones with $1\\le d\\le h$.",
+      "id": "select-one-occurrence-and-positive-removal",
+      "lean_fragment": "def TyagiDivisorNim.legal (P : TyagiDivisorNim.Position) (h d : ℕ) : Prop :=\n  0 < d ∧ d ≤ h ∧ TyagiDivisorNim.dividesAll d (P.erase h)\n\nnoncomputable def TyagiDivisorNim.moves (P : TyagiDivisorNim.Position) :\n    Finset TyagiDivisorNim.Position := by\n  classical\n  exact P.toFinset.biUnion (fun h =>\n    ((Finset.Icc 1 h).filter (fun d => TyagiDivisorNim.legal P h d)).image\n      (TyagiDivisorNim.successor P h))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The integer $d$ must divide the size of every other heap.",
+      "id": "divisibility-on-unchanged-heaps",
+      "lean_fragment": "  0 < d ∧ d ≤ h ∧ TyagiDivisorNim.dividesAll d (P.erase h)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "If the chosen heap is emptied, omit it from the resulting position.",
+      "id": "successor-omits-emptied-heap",
+      "lean_fragment": "def TyagiDivisorNim.successor (P : TyagiDivisorNim.Position) (h d : ℕ) :\n    TyagiDivisorNim.Position :=\n  P.erase h + if h - d = 0 then 0 else {h - d}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In particular, for a single heap every $d$ in the stated range is legal.",
+      "id": "singleton-removals",
+      "lean_fragment": "def TyagiDivisorNim.dividesAll (d : ℕ) (P : TyagiDivisorNim.Position) : Prop :=\n  ∀ h ∈ P, d ∣ h",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The empty position has Sprague–Grundy value $0$",
+      "id": "empty-board-value",
+      "lean_fragment": "noncomputable def TyagiDivisorNim.grundy : TyagiDivisorNim.Position → ℕ :=\n  (measure Multiset.sum).wf.fix\n    (fun P rec =>\n      TyagiDivisorNim.mex ((TyagiDivisorNim.moves P).attach.image (fun q =>\n        rec q.1 (by\n          have hq : q.1 ∈ TyagiDivisorNim.moves P := q.2\n          simp only [TyagiDivisorNim.moves, Finset.mem_biUnion, Finset.mem_image,\n            Finset.mem_filter] at hq\n          rcases hq with ⟨h, hh, d, hd, hsucc⟩\n          rw [← hsucc]\n          exact TyagiDivisorNim.successor_sum_lt P hd.2 (Multiset.mem_toFinset.mp hh)))))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "each other position has the least nonnegative integer absent from the values of its legal successors.",
+      "id": "grundy-mex-recursion",
+      "lean_fragment": "def TyagiDivisorNim.mex (s : Finset ℕ) : ℕ :=\n  (Finset.range (s.card + 1) \\ s).min' (TyagiDivisorNim.missing_nonempty s)\n\n/-- The Sprague–Grundy value, by recursion on the total number of stones. -/\nnoncomputable def TyagiDivisorNim.grundy : TyagiDivisorNim.Position → ℕ :=\n  (measure Multiset.sum).wf.fix\n    (fun P rec =>\n      TyagiDivisorNim.mex ((TyagiDivisorNim.moves P).attach.image (fun q =>\n        rec q.1 (by\n          have hq : q.1 ∈ TyagiDivisorNim.moves P := q.2\n          simp only [TyagiDivisorNim.moves, Finset.mem_biUnion, Finset.mem_image,\n            Finset.mem_filter] at hq\n          rcases hq with ⟨h, hh, d, hd, hsucc⟩\n          rw [← hsucc]\n          exact TyagiDivisorNim.successor_sum_lt P hd.2 (Multiset.mem_toFinset.mp hh)))))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $P$ be any nonempty Divisor Nim position, and let $h_{\\min}(P)$ be its smallest heap size.",
+      "id": "nonempty-board-and-minimum",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ P : TyagiDivisorNim.Position, TyagiDivisorNim.Positive P → P ≠ 0 →\n    ∀ m ∈ P, (∀ h ∈ P, m ≤ h) → TyagiDivisorNim.grundy P ≤ 2 * m",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that its Sprague–Grundy value $g(P)$ satisfies\n$$g(P)\\le 2h_{\\min}(P).$$",
+      "id": "twice-the-minimum-upper-bound",
+      "lean_fragment": "    ∀ m ∈ P, (∀ h ∈ P, m ≤ h) → TyagiDivisorNim.grundy P ≤ 2 * m",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-b4fa28ce054b67a473e355961fdaa52f4419afa7",
+  "reading": {
+    "en": {
+      "contribution": "The target represents arbitrary positive finite multisets, builds the legal followers and their mex recursion, and states the upper bound using a witnessed smallest heap.",
+      "credit": "Satyam Tyagi proposed the sharper bound in arXiv:2610.06925v1 and proved the weaker bound in Corollary 2.5. TrureTuring supplies the subsequent formal proof in DivisorNimGrundy.result.",
+      "motivation": "Tyagi’s Corollary 2.5 bounds the Sprague–Grundy value using the smallest heap alone. The first conjecture in section 5 asks whether the additive floor-logarithmic term can be removed for all nonempty boards.",
+      "statement": "Let $P$ be any nonempty Divisor Nim position, and let $h_{\\min}(P)$ be its smallest heap size. Prove that its Sprague–Grundy value $g(P)$ satisfies\n$$g(P)\\le 2h_{\\min}(P).$$",
+      "title": "Tyagi’s sharper Sprague–Grundy bound for Divisor Nim"
+    },
+    "zh": {
+      "contribution": "目标以正整数的有限多重集表示局面，按原规则枚举合法后继并递推其 mex，再以一个最小成员为见证陈述上界。",
+      "credit": "Satyam Tyagi 在 arXiv:2610.06925v1 提出更紧上界并在推论 2.5 证明较宽的上界。TrureTuring 的 DivisorNimGrundy.result 给出更紧上界的形式化证明。",
+      "motivation": "Tyagi 在推论 2.5 给出了只依赖最小堆的 Sprague–Grundy 值上界，并在第 5 节第一条猜想中问能否对所有非空局面去掉附加的对数下取整项。",
+      "statement": "设 $P$ 是任意非空的除数尼姆博弈局面，$h_{\\min}(P)$ 是其中最小堆的石子数。证明其 Sprague–Grundy 值 $g(P)$ 满足\n$$g(P)\\le 2h_{\\min}(P).$$",
+      "title": "Tyagi 的除数尼姆博弈 Sprague–Grundy 值改进上界猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-081613-6FE8-TyagiDivisorNimSharperSpragueGrundyBound",
+  "review_scope": {
+    "boundary_cases": "The empty board has value zero and can be a follower. All in-range removals are legal on a singleton, full removal erases one occurrence, and equal minima give the same numerical witness.",
+    "correspondence": {
+      "conclusion": "The frozen Lean conclusion is TyagiDivisorNim.grundy P ≤ 2 * m, exactly the weak inequality for the minimum size.",
+      "correspondence": "The immutable manuscript agrees with the paper and the verified bilingual publication text. The Lean witness exists for each board in the source domain and all witnesses have the same size.",
+      "definitions": "Section 1, equations (1) and (2), specifies one selected occurrence, the legal removal range and divisibility on all unchanged heaps, omission of zero heaps, and the mex recursion with empty value zero.",
+      "hypotheses": "The board consists of finitely many positive heap sizes and is nonempty. The target’s witness m belongs to the board and is no larger than any heap.",
+      "reviewer": "site-review-2ti898zNf_HM5Wr0lAhPCqLQsdok0DzpTzlnNjzWawY",
+      "scope": "The target covers section 5’s first conjecture. The separate eventual-period conjecture in section 3, equation (21), and section 5’s second row concerns varying one heap. Tyagi proposed both, and the pinned TrureTuring theorem settles the sharper bound.",
+      "source_statement": "Tyagi’s section 5, printed page 23, first conjecture row, asks for g(P) at most twice the smallest heap size for every nonempty Divisor Nim position."
+    },
+    "dependencies": "The frozen target imports Mathlib and defines the game, finite mex and sum-decreasing recursion locally. The fixed TrureTuring theorem is the separate solution citation.",
+    "domains": "Heap sizes, removals and Sprague–Grundy values are naturals. Positivity applies to all present heaps, and multiset multiplicities model repeated heap sizes.",
+    "nonvacuity": "Every nonempty finite multiset of positive naturals has a smallest member, and each such board has a legal removal of one stone.",
+    "preparer": "site-publication-b4fa28ce054b67a473e355961fdaa52f4419afa7",
+    "reviewer": "site-review-2ti898zNf_HM5Wr0lAhPCqLQsdok0DzpTzlnNjzWawY",
+    "source_sha256": "669b4fc29d1f2f5e29a775329efc35ea9c501dbe34fc1f658b5eac3cec0bfd07",
+    "target_digest": "7b5ee125607d6db33f625890e2c65b992d2973b2c3d30745d79e021665e4a011"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Satyam Tyagi"
+    ],
+    "locator": "§5, “Conclusions and open questions,” printed p. 23 (PDF p. 23), first conjecture row, “Sharper SG bound.”",
+    "path": "README.md",
+    "prior_credit": "Satyam Tyagi proposed this inequality and proved the bound with an additional floor-logarithmic term in Corollary 2.5. The TrureTuring project proved the conjectured bound for every nonempty position in the cited Lean declaration.",
+    "revision": "b4fa28ce054b67a473e355961fdaa52f4419afa7",
+    "sha256": "669b4fc29d1f2f5e29a775329efc35ea9c501dbe34fc1f658b5eac3cec0bfd07"
+  },
+  "source_digest": "669b4fc29d1f2f5e29a775329efc35ea9c501dbe34fc1f658b5eac3cec0bfd07",
+  "sources": {
+    "README.md": {
+      "sha256": "669b4fc29d1f2f5e29a775329efc35ea9c501dbe34fc1f658b5eac3cec0bfd07"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.Order.BigOperators.Group.List\nimport Mathlib.Algebra.Order.Group.Nat\nimport Mathlib.Data.Finset.Max\nimport Mathlib.Tactic.SplitIfs\nimport Mathlib.Data.Multiset.FinsetOps\nimport Mathlib.Data.Multiset.Sum\nimport Mathlib.Data.Finset.PImage\nimport Mathlib.Order.Interval.Finset.Nat\nimport Mathlib.Order.WellFounded\n\nabbrev TyagiDivisorNim.Position := Multiset ℕ\n\ndef TyagiDivisorNim.Positive (P : TyagiDivisorNim.Position) : Prop :=\n  ∀ h ∈ P, 0 < h\n\ndef TyagiDivisorNim.dividesAll (d : ℕ) (P : TyagiDivisorNim.Position) : Prop :=\n  ∀ h ∈ P, d ∣ h\n\n/-- Erase one occurrence of the heap and retain a positive remainder. -/\ndef TyagiDivisorNim.successor (P : TyagiDivisorNim.Position) (h d : ℕ) :\n    TyagiDivisorNim.Position :=\n  P.erase h + if h - d = 0 then 0 else {h - d}\n\ndef TyagiDivisorNim.legal (P : TyagiDivisorNim.Position) (h d : ℕ) : Prop :=\n  0 < d ∧ d ≤ h ∧ TyagiDivisorNim.dividesAll d (P.erase h)\n\nnoncomputable def TyagiDivisorNim.moves (P : TyagiDivisorNim.Position) :\n    Finset TyagiDivisorNim.Position := by\n  classical\n  exact P.toFinset.biUnion (fun h =>\n    ((Finset.Icc 1 h).filter (fun d => TyagiDivisorNim.legal P h d)).image\n      (TyagiDivisorNim.successor P h))\n\nprivate theorem TyagiDivisorNim.successor_sum_lt (P : TyagiDivisorNim.Position) {h d : ℕ}\n    (hd : TyagiDivisorNim.legal P h d) (hh : h ∈ P) :\n    (TyagiDivisorNim.successor P h d).sum < P.sum := by\n  have hs : h + (P.erase h).sum = P.sum := by\n    simpa using (Multiset.sum_map_erase (f := id) hh)\n  have hpos : 0 < h := lt_of_lt_of_le hd.1 hd.2.1\n  have hdpos := hd.1\n  have hdle := hd.2.1\n  by_cases hz : h - d = 0\n  · simp only [TyagiDivisorNim.successor, hz, if_true, Multiset.sum_add, Multiset.sum_zero]\n    omega\n  · simp only [TyagiDivisorNim.successor, hz, if_false, Multiset.sum_add, Multiset.sum_singleton]\n    omega\n\nprivate theorem TyagiDivisorNim.missing_nonempty (s : Finset ℕ) :\n    (Finset.range (s.card + 1) \\ s).Nonempty := by\n  apply Finset.sdiff_nonempty.mpr\n  intro h\n  have := Finset.card_le_card h\n  simp only [Finset.card_range] at this\n  omega\n\n/-- The smallest natural number absent from a finite set. -/\ndef TyagiDivisorNim.mex (s : Finset ℕ) : ℕ :=\n  (Finset.range (s.card + 1) \\ s).min' (TyagiDivisorNim.missing_nonempty s)\n\n/-- The Sprague–Grundy value, by recursion on the total number of stones. -/\nnoncomputable def TyagiDivisorNim.grundy : TyagiDivisorNim.Position → ℕ :=\n  (measure Multiset.sum).wf.fix\n    (fun P rec =>\n      TyagiDivisorNim.mex ((TyagiDivisorNim.moves P).attach.image (fun q =>\n        rec q.1 (by\n          have hq : q.1 ∈ TyagiDivisorNim.moves P := q.2\n          simp only [TyagiDivisorNim.moves, Finset.mem_biUnion, Finset.mem_image,\n            Finset.mem_filter] at hq\n          rcases hq with ⟨h, hh, d, hd, hsucc⟩\n          rw [← hsucc]\n          exact TyagiDivisorNim.successor_sum_lt P hd.2 (Multiset.mem_toFinset.mp hh)))))\n\n/-- Tyagi's conjecture with a smallest heap witnessed by a member of the board. -/\ndef wishpool_target_prop : Prop :=\n  ∀ P : TyagiDivisorNim.Position, TyagiDivisorNim.Positive P → P ≠ 0 →\n    ∀ m ∈ P, (∀ h ∈ P, m ≤ h) → TyagiDivisorNim.grundy P ≤ 2 * m\n",
+    "state": "preparing",
+    "target_digest": "7b5ee125607d6db33f625890e2c65b992d2973b2c3d30745d79e021665e4a011"
+  },
+  "target_id": "proposition"
+}
