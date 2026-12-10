@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Repeated sizes retain their multiplicities. The empty multiset satisfies Positive and has a separate role in the recursion.",
+      "clause": "positive-heap-multiset",
+      "conclusion": "Ordering the displayed heaps in a different way leaves the same multiset and the same game.",
+      "definitions": "A multiset of naturals retains all multiplicities, and Positive requires every member to exceed zero.",
+      "dependencies": "Mathlib supplies Multiset, natural numbers and membership. The condition Positive is defined in the frozen target.",
+      "hypotheses": "The main target assumes Positive before imposing nonemptiness and selecting a smallest member.",
+      "nonvacuity": "Every singleton with a positive natural size meets the domain assumption and yields an admissible nonempty board.",
+      "quantifiers": "The board is arbitrary, and the positivity condition applies to every heap occurrence through membership.",
+      "scope_and_credit": "Tyagi defines boards by positive heap sizes in section 1, page 1. The multiset represents the symmetry of the heap indices.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The upper endpoint is included, so a legal removal may consume the whole selected heap. Removing zero is excluded.",
+      "clause": "select-one-occurrence-and-positive-removal",
+      "conclusion": "Each listed successor comes from a legal removal. Identical-size occurrences give the same result when one is erased.",
+      "definitions": "The finite union runs over heap sizes present in the multiset, and image collects the resulting successor boards.",
+      "dependencies": "The finite enumeration uses Multiset.toFinset, Finset.Icc and the local legal and successor definitions.",
+      "hypotheses": "The interval and legal both require a positive amount at most the chosen size, and legal also checks the unchanged heaps.",
+      "nonvacuity": "Removing one stone is legal from any positive heap because one divides every other heap size.",
+      "quantifiers": "Each present heap size is considered with every natural removal amount from one through that size, inclusive.",
+      "scope_and_credit": "The move range and the choice of heap come from Tyagi’s section 1, equation (1) and the preceding sentence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An equal-size heap that remains still forces divisibility by that size. An empty remainder of the board gives a vacuous test.",
+      "clause": "divisibility-on-unchanged-heaps",
+      "conclusion": "The permitted amounts are precisely those within range that divide all the unchanged sizes, with no additional divisibility test.",
+      "definitions": "The membership test uses P.erase h. A second occurrence of the same size still appears among the remaining heaps.",
+      "dependencies": "The target uses natural-number divisibility, multiset erase and the local dividesAll predicate in legal.",
+      "hypotheses": "The divisibility premise applies to unchanged heaps after the chosen occurrence has been removed from the multiset.",
+      "nonvacuity": "For a board with heap sizes two and three, removing two from the heap of size three is legal because two divides the unchanged size.",
+      "quantifiers": "For each selected size and removal, dividesAll quantifies over every member of the board after erasing one occurrence.",
+      "scope_and_credit": "The condition j different from i in Tyagi’s equation (1) applies to unchanged indices. The original text also permits removals that fail to divide the chosen size.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When d equals h the added multiset is empty. A different occurrence of size h is kept if one was present.",
+      "clause": "successor-omits-emptied-heap",
+      "conclusion": "A full removal leaves the other heaps in the board, and a partial removal adds exactly one smaller positive heap.",
+      "definitions": "The successor is the board with one occurrence erased plus a singleton remainder when the remainder is positive.",
+      "dependencies": "The construction uses Multiset.erase and multiset addition. The local decrease lemma certifies the decrease in total stones.",
+      "hypotheses": "The legal bound on d ensures that natural subtraction agrees with the arithmetic remainder of the paper’s move.",
+      "nonvacuity": "The singleton board containing one stone can lose its only heap and reach the empty board by a single legal move.",
+      "quantifiers": "For each enumerated legal pair of size and removal, successor updates one selected heap occurrence.",
+      "scope_and_credit": "Tyagi’s rule after equation (1) omits empty heaps, which have no effect on any positive divisibility choice.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The amount h is admitted even for h equal to one. Any positive smaller amount leaves a positive remainder.",
+      "clause": "singleton-removals",
+      "conclusion": "All permitted amounts occur in moves, including those that leave a smaller singleton and the amount that empties the board.",
+      "definitions": "Erasing that occurrence gives the empty multiset, so the membership premise of dividesAll is never satisfied.",
+      "dependencies": "The result follows from the local dividesAll and legal definitions together with the singleton case of Multiset.erase.",
+      "hypotheses": "A singleton board supplies no unchanged heaps. The positive range condition is the only remaining requirement on d.",
+      "nonvacuity": "The singleton with size three permits removal of two, illustrating that divisibility of the changed size is unnecessary.",
+      "quantifiers": "For each positive size h and each natural d from one through h, the sole occurrence of h may be selected.",
+      "scope_and_credit": "Tyagi states this singleton convention explicitly after equation (1), then records the value of a sole heap on page 2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty board may occur as a successor and supplies a value of zero. P different from zero restricts the outer bound.",
+      "clause": "empty-board-value",
+      "conclusion": "Mex of the empty finite set is zero, giving the source’s boundary value for an exhausted game.",
+      "definitions": "For the empty board the finite union producing moves is empty, and the image of follower values is also empty.",
+      "dependencies": "The empty case follows from the definitions of moves, Finset.image and mex in the frozen target.",
+      "hypotheses": "No chosen heap exists at the empty board, so the fixed-point step makes no recursive calls there.",
+      "nonvacuity": "A legal full removal from any positive singleton reaches the empty board and uses this value in the recurrence.",
+      "quantifiers": "The function grundy is defined on all multisets of naturals, including the empty board.",
+      "scope_and_credit": "Tyagi explicitly sets the value of the empty board to zero immediately before equation (2), on page 2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Repeated moves or equal follower values produce the same value set. The empty image yields zero.",
+      "clause": "grundy-mex-recursion",
+      "conclusion": "Taking the least missing value of exactly this finite image implements g(P) equal to mex of the legal follower values.",
+      "definitions": "The mex of s is the least element in the first card(s) plus one naturals after removing s. This range contains the global least missing value.",
+      "dependencies": "The target proves the finite difference is nonempty by cardinality and uses WellFounded.fix on the multiset-sum measure.",
+      "hypotheses": "Each legal move strictly decreases the multiset sum by a positive amount. The proof of decrease lets the fixed point call itself on that successor.",
+      "nonvacuity": "A board of one stone has the empty board as its sole follower, so its follower value set is the singleton containing zero.",
+      "quantifiers": "For any board, each legal successor contributes its recursively defined natural value to the finite image.",
+      "scope_and_credit": "Tyagi defines g by mex in equation (2) and explains on page 2 why the distinct values are what matter.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Tied smallest heaps give the same size witness. In a singleton the sole heap is the minimum, while the empty board has none.",
+      "clause": "nonempty-board-and-minimum",
+      "conclusion": "All admissible witnesses m have the same numerical value, so the quantifier over witnesses gives the source’s unique minimum size.",
+      "definitions": "Membership and the comparison with every heap precisely characterize the smallest natural heap size of the board.",
+      "dependencies": "Multiset membership and the natural order express the witness directly. The target needs no partial minimum function.",
+      "hypotheses": "Positive excludes zero heaps and P different from zero ensures that the finite multiset has a member attaining the minimum.",
+      "nonvacuity": "Every finite nonempty multiset of natural numbers has a minimum member, and the singleton containing one is an example.",
+      "quantifiers": "The target quantifies over each positive nonempty board and over each member m that is no larger than any member.",
+      "scope_and_credit": "The first conjecture row on page 23 uses the minimum heap of the original position and ranges over every nonempty position.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality is permitted. The inequality applies to singletons and boards with repeated sizes as well as larger boards.",
+      "clause": "twice-the-minimum-upper-bound",
+      "conclusion": "The target asserts the weak upper bound g(P) at most 2m in the same direction as Tyagi’s conjecture.",
+      "definitions": "The left-hand side is the game’s natural-valued grundy function and the right-hand side is twice the size of its smallest heap.",
+      "dependencies": "The bound concerns the target’s own literal move and mex definitions. The pinned upstream theorem supplies a citation for a later proof submission.",
+      "hypotheses": "The only board conditions are positivity and nonemptiness, together with membership and minimality for the witness.",
+      "nonvacuity": "For a one-stone board, the witness is one and the value is one, giving the concrete instance one at most two.",
+      "quantifiers": "The inequality is required for every positive nonempty board and each witness to its minimum heap size.",
+      "scope_and_credit": "Tyagi proposed the sharper bound in section 5 and proved a bound with an additive floor-logarithmic term in Corollary 2.5. The cited TrureTuring declaration proves the sharper bound.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "1c503489755579aabc416b70b3840b1f1d47412b81b3d30673d125e6097b72f6",
+  "repository": "lean4human/L4H-20261210-081613-6FE8-TyagiDivisorNimSharperSpragueGrundyBound",
+  "reviewer_operation": "site-review-2ti898zNf_HM5Wr0lAhPCqLQsdok0DzpTzlnNjzWawY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The first conjecture row of section 5 supplies the universal nonempty-board bound, and section 1 equations (1) and (2) supply the full game and value conventions. The clauses account for positivity, multiplicities, removal range, unchanged-heap divisibility, zero omission, singleton and empty cases, mex and the complete quantified inequality. The finite nonempty board has a minimum, and every minimum witness yields the same bound. Section 3 equation (21) is the separate period conjecture.",
+  "source_digest": "669b4fc29d1f2f5e29a775329efc35ea9c501dbe34fc1f658b5eac3cec0bfd07",
+  "target_id": "proposition"
+}
